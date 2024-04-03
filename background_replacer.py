@@ -59,6 +59,7 @@ def replace_background(
     # print("Resized size:", resized.size)
 
     # torch.cuda.empty_cache()
+    resized = original
 
     print("Segmenting...")
     [cropped, crop_mask] = segment(resized)
