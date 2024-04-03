@@ -10,16 +10,17 @@ from scipy.ndimage import binary_dilation
 import numpy as np
 
 from captioner import init as init_captioner, derive_caption
-from upscaler import init as init_upscaler
+# from upscaler import init as init_upscaler
 from segmenter import init as init_segmenter, segment
 from depth_estimator import init as init_depth_estimator, get_depth_map
 from pipeline import init as init_pipeline, run_pipeline
-from image_utils import ensure_resolution, crop_centered
+from image_utils import crop_centered
+# from image_utils import ensure_resolution, crop_centered
 
 developer_mode = os.getenv('DEV_MODE', False)
 
 init_captioner()
-init_upscaler()
+# init_upscaler()
 init_segmenter()
 init_depth_estimator()
 init_pipeline()
@@ -51,12 +52,13 @@ def replace_background(
     torch.cuda.empty_cache()
 
     print(f"Ensuring resolution ({MEGAPIXELS}MP)...")
-    resized = ensure_resolution(original, megapixels=MEGAPIXELS)
+    print("Skipping resolution upgrade")
+    # resized = ensure_resolution(original, megapixels=MEGAPIXELS)
     pbar.update(1)
 
-    print("Resized size:", resized.size)
+    # print("Resized size:", resized.size)
 
-    torch.cuda.empty_cache()
+    # torch.cuda.empty_cache()
 
     print("Segmenting...")
     [cropped, crop_mask] = segment(resized)
